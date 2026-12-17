@@ -1,0 +1,3 @@
+import {createClient} from '@supabase/supabase-js';
+export type Dog={id:string;name:string;description:string;age:string|null;image_url:string|null};
+export async function getDogs():Promise<{dogs:Dog[];status:'ready'|'unconfigured'|'error'}>{const url=process.env.NEXT_PUBLIC_SUPABASE_URL;const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;if(!url||!key)return {dogs:[],status:'unconfigured'};try{const {data,error}=await createClient(url,key).from('dogs').select('id,name,description,age,image_url').eq('available',true).order('name');return error?{dogs:[],status:'error'}:{dogs:data??[],status:'ready'};}catch{return {dogs:[],status:'error'};}}

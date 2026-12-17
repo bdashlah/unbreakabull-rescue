@@ -1,0 +1,1 @@
+export default function Action({href,children}:{href:string;children:React.ReactNode}) { return href ? <a className="button" href={href}>{children}</a> : <span className="pending">{children} — link coming soon</span>; }
